@@ -1,15 +1,20 @@
 # Changelog
 
+Rule counts, labeled set figures and Hub figures for versions before 0.5.0
+cover only the rule ids in this release, recounted from stored scans. No scan
+was stored for 0.3.1, so its Hub figures are inferred from the scans before
+and after it.
+
 ## 0.5.0
 
-57 new public rule ids, most older rules widened, and a second kind of
+58 new public rule ids, most older rules widened, and a second kind of
 off switch. The work list came from a scan of 2,991 paper notes and 626
 competitor checks, merged into 1,103 items. 98 of them became scanner code.
 
 * New rule ids by module, all at `review`: Harbor task files (10), judge
   prompts and rubrics (11), answer matching (6), test quality (7), datasets
   (6), tools and environment state (9), grader logic (4), the agent image (1)
-  and three in `rules.py`. `the internal notes` lists every one
+  and four in `rules.py`. `the internal notes` lists every one
   with its default, its Hub hits and what the independent readers found.
 * Independent check before anything shipped on. A Hub scan with every new
   rule on gave 558 new hits on 368 environments. Five readers who did not
@@ -55,18 +60,18 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
   public (SWE-bench Pro issue 133, Terminal-Bench issue 2086). The scanner
   detects it. It did not discover it. Nothing was run.
 * Labeled set: verdict scores are the same as 0.4.0 (`likely` 0.97 precision
-  and 0.66 recall, `likely` or `review` 0.90 and 0.81).
+  and 0.64 recall, `likely` or `review` 0.89 and 0.79).
 * Published labels: on Terminal-Bench 2.0 the task-specific rules now flag 30
   tasks and 7 of the 18 with a published hack (0.4.0: 14 and 4), so precision
   is 0.23 and recall 0.39 (0.4.0: 0.29 and 0.22). SWE-Bench Pro V2 is
   unchanged at 1 of 8. `results/groundtruth/score_v0.5.txt`.
-* Hub verdicts with the final defaults: 215 likely, 369 review, 1,322 clean
-  of 1,906 scanned (0.4.0: 216, 324, 1,366). 45 environments moved from clean
+* Hub verdicts with the final defaults: 213 likely, 369 review, 1,324 clean
+  of 1,906 scanned (0.4.0: 214, 324, 1,368). 45 environments moved from clean
   to review. Most of those come from two rules, state shared across rollouts
   and a grader failure scored as zero. One environment that was `likely` is
   clean because its author published a new version between the two scans.
-  With every new rule on, before the fix wave, the same scan gave 215, 437
-  and 1,254. No rule raised an error on any environment.
+  With every new rule on, before the fix wave, the same scan gave 213, 437
+  and 1,256. No rule raised an error on any environment.
 * 26 of the new rule ids have no Hub hit, so no reader has judged them out
   of sample. 18 of those are on by default on the strength of their authors'
   checks on the Harbor task sets alone.
@@ -74,7 +79,7 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
 
 ## 0.4.0
 
-Six judge and grader rules (55 in total), four fixes to existing rules, and
+Six judge and grader rules (54 in total), four fixes to existing rules, and
 rules that are off by default.
 
 * New rules, all at `review`: `cot-reaches-reward`, `judge-config-hygiene`,
@@ -95,7 +100,7 @@ rules that are off by default.
 * `lenient-answer-match`: skips `x in completion` when `completion` is the
   raw chat message list, where a string can never match.
 * Labeled set unchanged (one new `review` finding on an env already labeled
-  positive). Hub verdicts: 216 likely, 324 review, 1,366 clean. With every
+  positive). Hub verdicts: 214 likely, 324 review, 1,368 clean. With every
   new rule on, they fire on 11 Hub envs. All 13 hits confirmed by verify runs
   still fire. The published-label scores on the four Harbor datasets are
   unchanged. 324 tests pass. Scan time grew about 5%.
@@ -122,12 +127,12 @@ Fixes from the independent check of the 0.3.0 Hub hits.
 * `aggregation-without-gate`: the message now says what the rule saw (an
   ungated term that divides by a length, turn, token or cost count) and flags
   weights that were set by a variable and read as verifiers' default 1.0.
-* The 4 real hits, all confirmed by verify runs, still fire. Hub verdicts: 216
-  likely, 323 review, 1,367 clean. 252 tests pass. Calibration unchanged.
+* The 4 real hits, all confirmed by verify runs, still fire. Hub verdicts: 214
+  likely, 323 review, 1,369 clean. 252 tests pass. Calibration unchanged.
 
 ## 0.3.0
 
-Four new rules (49 in total), dataset-wide notes, and the first test on
+Four new rules (48 in total), dataset-wide notes, and the first test on
 public benchmark labels.
 
 * Reward wiring rules, all at `review`: `no-held-out-tests`,
@@ -153,7 +158,7 @@ public benchmark labels.
 
 ## 0.2.0
 
-Packaging release plus 13 new rules (45 in total).
+Packaging release plus 13 new rules (44 in total).
 
 Rules:
 
@@ -181,7 +186,7 @@ Rules:
   `lenient-answer-match` noisy (2 of 8 and 4 of 8 real). Both were tightened
   and a second read of fresh hits gave 4 of 8 and 6 of 8. See the README.
 * On the 90 labeled environments no v0.1.2 finding changed. `likely` stays at
-  precision 0.97 and recall 0.66. `likely` or `review` is 0.90 and 0.81.
+  precision 0.97 and recall 0.64. `likely` or `review` is 0.89 and 0.79.
 
 CLI and packaging:
 
@@ -209,4 +214,4 @@ CLI and packaging:
 
 ## 0.1.2
 
-Calibrated 32 rule set (see README, "How it was calibrated").
+Calibrated 31 rule set (see README, "How it was calibrated").
