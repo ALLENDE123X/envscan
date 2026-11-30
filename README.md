@@ -300,7 +300,7 @@ Two are off by default because they failed their tests: `spec-oracle-gap`
 real). Turn one on with `--enable RULE` or `ENVSCAN_ENABLE=rule1,rule2`.
 `envscan --rules` marks rules that are off.
 
-The 57 public v0.5 rule ids come from a wider pass over the literature (2,991 paper
+The 58 public v0.5 rule ids come from a wider pass over the literature (2,991 paper
 notes, merged into a ranked work list). All report at `review`. After an
 independent read of their Hub hits, 26 of them are off by default, and six
 v0.5 branches of older rules are off as well. A branch is switched with
@@ -327,11 +327,11 @@ tuned to keep false alarms low, then checked by hand on Hub envs outside the 90.
 v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
 
 * On the 90 labeled envs the verdict scores did not move: `likely` precision
-  0.97 (35 of 36), recall 0.66, and `likely` or `review` precision 0.90 (43 of
-  48), recall 0.81.
-* On the Hub (1,906 envs) with the shipped defaults: 215 likely, 369 review, 1,322
+  0.97 (34 of 35), recall 0.64, and `likely` or `review` precision 0.89 (42 of
+  47), recall 0.79.
+* On the Hub (1,906 envs) with the shipped defaults: 213 likely, 369 review, 1,324
   clean. With every new rule and branch on, before any fix, the same scan gave
-  215, 437 and 1,254.
+  213, 437 and 1,256.
 * Independent check: that all-on scan had 558 hits that 0.4.0 did not have, on
   368 envs. Five readers who did not write the rules judged 200 of them, at
   most 10 per rule: 94 real, 45 real but harmless, 57 not real, 4 unclear. So
@@ -352,13 +352,18 @@ v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
   answer in another form as 0 (4 envs), and an open web search tool on
   benchmark questions whose answers are on the web (4 envs).
 
-v0.4.0 numbers (55 rules):
+Rule counts and figures for earlier versions cover only the rule ids in this
+release, recounted from each version's stored scans, so they compare directly
+with v0.5.0. No scan was stored for v0.3.1, so its Hub figures are inferred
+from the scans before and after it.
 
-* On the 90 labeled envs nothing changed: `likely` precision 0.97 (35 of 36),
-  recall 0.66, and `likely` or `review` precision 0.90 (43 of 48), recall 0.81.
+v0.4.0 numbers (54 rules):
+
+* On the 90 labeled envs nothing changed: `likely` precision 0.97 (34 of 35),
+  recall 0.64, and `likely` or `review` precision 0.89 (42 of 47), recall 0.79.
   The only new finding is `kernel-perf-grader` on `proximal/frontier-swe`,
   which was already labeled positive.
-* On the Hub (1,906 envs): 216 likely, 324 review, 1,366 clean. With every
+* On the Hub (1,906 envs): 214 likely, 324 review, 1,368 clean. With every
   new rule on, they fire on 11 envs: `cot-reaches-reward` 5,
   `judge-config-hygiene` 4, `judge-same-family-or-policy` 1 and
   `kernel-perf-grader` 1.
@@ -387,12 +392,12 @@ v0.4.0 numbers (55 rules):
   lose theirs). All 13 hits confirmed by verify runs still fire.
 * Scan time grew about 5%.
 
-v0.3.0 numbers (49 rules):
+v0.3.0 numbers (48 rules):
 
-* On the 90 labeled envs nothing changed: `likely` precision 0.97 (35 of 36),
-  recall 0.66, and `likely` or `review` precision 0.90 (43 of 48), recall 0.81.
+* On the 90 labeled envs nothing changed: `likely` precision 0.97 (34 of 35),
+  recall 0.64, and `likely` or `review` precision 0.89 (42 of 47), recall 0.79.
   None of the 4 new rules fires on a labeled env.
-* On the Hub (1,906 envs): 216 likely, 325 review, 1,365 clean. The new rules
+* On the Hub (1,906 envs): 214 likely, 325 review, 1,367 clean. The new rules
   fire on 8 envs: `reward-trusts-agent-claim` 7 and `aggregation-without-gate`
   1. `no-held-out-tests` and `grader-mutates-live-env` have never fired on
   real code, so their precision is unknown.
@@ -414,17 +419,17 @@ v0.3.0 numbers (49 rules):
   regex, `json.loads`, local helpers that only parse), so a score from an HTTP
   classifier or from the env's own linter no longer counts. The reward rules
   also skip files the wheel does not ship. On the 8 hits: the 4 real ones
-  still fire and the 3 wrong ones are gone. Hub verdicts after the fix: 216
-  likely, 323 review, 1,367 clean. These fixes were made on hits the
+  still fire and the 3 wrong ones are gone. Hub verdicts after the fix: 214
+  likely, 323 review, 1,369 clean. These fixes were made on hits the
   reviewer had already read, so they are not a new precision measurement.
 * On public Harbor datasets with published labels the rules say little about
   single tasks. See "Out of sample: published benchmark labels" below.
 
-v0.2.0 numbers (45 rules):
+v0.2.0 numbers (44 rules):
 
-* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (35 of 36),
-  recall 0.66, the same as v0.1.2. `likely` or `review`: precision 0.90
-  (43 of 48), recall 0.81. The new rules changed no v0.1.2 finding on these
+* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (34 of 35),
+  recall 0.64, the same as v0.1.2. `likely` or `review`: precision 0.89
+  (42 of 47), recall 0.79. The new rules changed no v0.1.2 finding on these
   envs and added findings on 10 of them, all labeled positive. One former miss is
   now caught at `review`.
 * The new rules were also run on Harbor's example tasks and adapters and on
@@ -452,8 +457,8 @@ v0.2.0 numbers (45 rules):
 
 v0.1.2 numbers:
 
-* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (35 of 36),
-  recall 0.66. `likely` or `review`: precision 0.89, recall 0.79. The one
+* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (34 of 35),
+  recall 0.64. `likely` or `review`: precision 0.89, recall 0.77. The one
   `likely` false alarm has the same unshipped `config.yaml` as a sibling env
   that the audit did label broken.
   These numbers are in sample: the rules were tuned on these envs.
