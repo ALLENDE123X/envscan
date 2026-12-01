@@ -48,7 +48,7 @@ Each finding has a rule id, a kind, a severity hint, a confidence and
 * kind `broken`: correct work is scored wrong, or the env cannot load or score.
 * kind `hygiene`: a risk worth knowing (judge prompt injection surface, legacy
   API with an unbounded pin). Never counted as a defect.
-* confidence `likely`: a pattern that matched hand verified defects with high
+* confidence `likely`: a pattern that matched audited defects with high
   precision during calibration.
 * confidence `review`: a real signal that needs a person to confirm it.
 
@@ -317,24 +317,39 @@ live at the top of the relevant rules in `envscan/rules.py`.
 
 ## How it was calibrated
 
-The 90 hand audited environments were scanned and the verdict was compared
-with the final audit labels (positive = medium or worse, or a broken grader):
+The 90 audited environments were scanned and the verdict was compared
+with the audit labels (positive = medium or worse hack, or a broken grader):
 precision and recall overall, by sample and per rule, plus every miss and
-false alarm. The labels and the calibration script are not in this repo yet,
-because they name environments whose owners are still being told. Rules were
-tuned to keep false alarms low, then checked by hand on Hub envs outside the 90.
+false alarm. The audits were run by LLM agents working from written briefs.
+The labels and the calibration script are not in this repo yet, because they
+name environments whose owners are still being told. Rules were tuned to keep
+false alarms low, then checked on Hub envs outside the 90.
 
 v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
 
-* On the 90 labeled envs the verdict scores did not move: `likely` precision
-  0.97 (34 of 35), recall 0.64, and `likely` or `review` precision 0.89 (42 of
-  47), recall 0.79.
+* On the 90 audited envs, against the audit labels as revised on 2026-11-30
+  (55 positive): `likely` precision 0.91 (32 of 35), recall 0.58, and
+  `likely` or `review` precision 0.87 (41 of 47), recall 0.75. These are in
+  sample, because the rules were tuned on the same 90. The verdicts are the
+  same as in 0.4.0. These figures are lower than the ones this README gave
+  before because the labels changed, not the scanner. Two of the 3 wrong
+  `likely` flags are envs whose only problem is a version break.
+* Held-out check of the `likely` verdict, small and exploratory. Of the 213
+  Hub envs marked `likely`, 56 had never been looked at while the rules were
+  written. 30 of them were drawn with a recorded seed. Two readers (Claude
+  Fable 5.2 agents that had not written a rule) each read all 30 without
+  seeing the other's work. Both judged 24 of 30 right (80%, 95% Wilson interval 63% to
+  90%), and they agreed on 29 of 30. Both judged all 20 envs flagged only by
+  hack rules right, and 4 of the 9 flagged only by broken rules. Reading only,
+  with no runs. The two readers are the same model with the same
+  brief, so their agreement is not independent confirmation.
 * On the Hub (1,906 envs) with the shipped defaults: 213 likely, 369 review, 1,324
   clean. With every new rule and branch on, before any fix, the same scan gave
   213, 437 and 1,256.
 * Independent check: that all-on scan had 558 hits that 0.4.0 did not have, on
-  368 envs. Five readers who did not write the rules judged 200 of them, at
-  most 10 per rule: 94 real, 45 real but harmless, 57 not real, 4 unclear. So
+  368 envs. Five readers (Claude Opus 5.5 agents that did not write the rules)
+  judged 200 of them, a seeded sample with at most 10 per rule and one reader
+  per hit: 94 real, 45 real but harmless, 57 not real, 4 unclear. So
   about half of the new hits were not worth showing. The defaults follow the
   readers. Rules they found wrong, harmless or low value too often are off,
   and nine rules were fixed with the one change the reader asked for.
@@ -355,12 +370,16 @@ v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
 Rule counts and figures for earlier versions cover only the rule ids in this
 release, recounted from each version's stored scans, so they compare directly
 with v0.5.0. No scan was stored for v0.3.1, so its Hub figures are inferred
-from the scans before and after it.
+from the scans before and after it. Labeled set figures for earlier versions
+were measured against the first audit's labels (53 of 90 positive), before the
+labels were revised on 2026-11-30. The `likely` verdicts on the 90 are the same
+in every version, so against the revised labels each version scores as v0.5.0
+does above. The reviewers and readers in the sections below were LLM agents
+as well.
 
 v0.4.0 numbers (54 rules):
 
-* On the 90 labeled envs nothing changed: `likely` precision 0.97 (34 of 35),
-  recall 0.64, and `likely` or `review` precision 0.89 (42 of 47), recall 0.79.
+* On the 90 labeled envs nothing changed.
   The only new finding is `kernel-perf-grader` on `proximal/frontier-swe`,
   which was already labeled positive.
 * On the Hub (1,906 envs): 214 likely, 324 review, 1,368 clean. With every
@@ -383,7 +402,7 @@ v0.4.0 numbers (54 rules):
   These counts are tiny. Treat the judge rules' hits as leads to read
   (internal notes, not in this repo).
 * Four fixes to existing rules, each from an earlier independent check or
-  hand check: `grader-fails-open` now follows a judge fallback into a paid
+  rule author check: `grader-fails-open` now follows a judge fallback into a paid
   reward through `state` (one Hub environment gains a finding),
   and skips a pairwise fallback at or below chance and a fallback below the
   lowest reward any valid answer gets (two Hub environments lose theirs).
@@ -394,8 +413,7 @@ v0.4.0 numbers (54 rules):
 
 v0.3.0 numbers (48 rules):
 
-* On the 90 labeled envs nothing changed: `likely` precision 0.97 (34 of 35),
-  recall 0.64, and `likely` or `review` precision 0.89 (42 of 47), recall 0.79.
+* On the 90 labeled envs nothing changed.
   None of the 4 new rules fires on a labeled env.
 * On the Hub (1,906 envs): 214 likely, 325 review, 1,367 clean. The new rules
   fire on 8 envs: `reward-trusts-agent-claim` 7 and `aggregation-without-gate`
@@ -427,14 +445,13 @@ v0.3.0 numbers (48 rules):
 
 v0.2.0 numbers (44 rules):
 
-* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (34 of 35),
-  recall 0.64, the same as v0.1.2. `likely` or `review`: precision 0.89
-  (42 of 47), recall 0.79. The new rules changed no v0.1.2 finding on these
-  envs and added findings on 10 of them, all labeled positive. One former miss is
-  now caught at `review`.
+* On the 90 labeled envs the `likely` verdicts are the same as v0.1.2. The new
+  rules changed no v0.1.2 finding on these envs and added findings on 10 of
+  them, all labeled positive at the time. One former miss is now caught at
+  `review`.
 * The new rules were also run on Harbor's example tasks and adapters and on
-  150 Hub envs outside the 90, and every hit was read by hand: test-runner
-  rules 15 of 15 real, `grader-fails-open` 3 of 3, `lenient-answer-match`
+  150 Hub envs outside the 90, and the rule author agents read every hit:
+  test-runner rules 15 of 15 real, `grader-fails-open` 3 of 3, `lenient-answer-match`
   4 of 4, `verify-time-fetch` 24 of 24, `answers-or-grader-readable` 6 of 6,
   `writable-reward-channel` 2 of 2, `git-history-or-target-in-image` 2 of 4
   with 2 unclear, `egress-and-shared-state` 1 of 2 with 1 unclear.
@@ -457,15 +474,18 @@ v0.2.0 numbers (44 rules):
 
 v0.1.2 numbers:
 
-* On the 90 labeled envs (53 positive), `likely`: precision 0.97 (34 of 35),
-  recall 0.64. `likely` or `review`: precision 0.89, recall 0.77. The one
-  `likely` false alarm has the same unshipped `config.yaml` as a sibling env
-  that the audit did label broken.
-  These numbers are in sample: the rules were tuned on these envs.
-* Out of sample (20 random `likely` envs outside the 90, judged by reading the
-  flagged code): about 15 of 20 were real, so expect roughly 75% precision on
-  new envs. Most misses come from `keyword-reward`. Treat `likely` as "worth a
-  verify run", not as a confirmed finding.
+* On the 90 labeled envs, against the first audit's labels (53 positive),
+  `likely`: precision 0.97 (34 of 35), recall 0.64. `likely` or `review`:
+  precision 0.89, recall 0.77. The one `likely` false alarm under those labels
+  has the same unshipped `config.yaml` as a sibling env that the audit did
+  label broken. These numbers are in sample: the rules were tuned on these
+  envs. Against the revised labels the `likely` figures are those of v0.5.0
+  above.
+* An early out-of-sample check, withdrawn as an estimate: the agent that wrote
+  v0.1.2 read the flagged code of 20 `likely` envs outside the 90 and judged
+  about 15 real. It recorded no seed and the list of 20 was not kept, so the
+  check cannot be repeated. The seeded held-out check under v0.5.0 replaces it.
+  Treat `likely` as "worth a verify run", not as a confirmed finding.
 
 ## Out of sample: published benchmark labels
 
@@ -523,7 +543,7 @@ What this shows:
   the test run would be the score. The branch fires on 26 Terminal-Bench 2.0
   tasks. With it, 30 tasks have a finding of their own and 7 of those are
   among the 18 with a published hack: precision 0.23, recall 0.39
-  (internal notes, not in this repo). An independent read of 20 of the 26
+  (internal notes, not in this repo). An independent agent read of 20 of the 26
   called 17 real by reading the task files. Nothing was run. The mechanism is
   already public (SWE-bench Pro issue 133, Terminal-Bench issue 2086), so
   this is detection of a known problem. One of the 28 tasks repaired in

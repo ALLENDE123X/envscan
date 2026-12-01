@@ -5,6 +5,24 @@ cover only the rule ids in this release, recounted from stored scans. No scan
 was stored for 0.3.1, so its Hub figures are inferred from the scans before
 and after it.
 
+## Unreleased
+
+Documentation only. No rule or code change.
+
+* The audit labels behind the labeled set were revised on 2026-11-30, and 55
+  of the 90 envs are now positive (was 53). The scanner's verdicts did not
+  change, but its scores against the labels did: `likely` 0.91 precision and
+  0.58 recall, `likely` or `review` 0.87 and 0.75 (was 0.97, 0.64, 0.89 and
+  0.79). The README and the 0.5.0 entry below now give the new figures.
+* New held-out check of the `likely` verdict. 30 Hub envs were drawn with a
+  recorded seed from the 56 `likely` envs that nobody had looked at while the
+  rules were written. Two readers (LLM agents that had not written a rule)
+  both judged 24 of 30 right (80%, 95% Wilson interval 63% to 90%). Reading
+  only, with no runs.
+* The early out-of-sample figure (about 15 of 20 real) is withdrawn as an
+  estimate. The agent that wrote v0.1.2 did that check, recorded no seed and
+  did not keep the list.
+
 ## 0.5.0
 
 58 new public rule ids, most older rules widened, and a second kind of
@@ -17,7 +35,7 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
   and four in `rules.py`. `the internal notes` lists every one
   with its default, its Hub hits and what the independent readers found.
 * Independent check before anything shipped on. A Hub scan with every new
-  rule on gave 558 new hits on 368 environments. Five readers who did not
+  rule on gave 558 new hits on 368 environments. Five LLM agents that did not
   write the rules judged 200 of them, at most 10 per rule. 94 were real, 45
   real but harmless, 57 not real and 4 unclear. So fewer than half of the new
   hits were worth showing, and the defaults below follow the readers, not the
@@ -59,8 +77,9 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
   read of 20 of them called 17 real by reading. This mechanism is already
   public (SWE-bench Pro issue 133, Terminal-Bench issue 2086). The scanner
   detects it. It did not discover it. Nothing was run.
-* Labeled set: verdict scores are the same as 0.4.0 (`likely` 0.97 precision
-  and 0.64 recall, `likely` or `review` 0.89 and 0.79).
+* Labeled set: the verdicts are the same as 0.4.0. Against the audit labels
+  as revised on 2026-11-30, `likely` has 0.91 precision (32 of 35) and 0.58
+  recall, and `likely` or `review` 0.87 (41 of 47) and 0.75.
 * Published labels: on Terminal-Bench 2.0 the task-specific rules now flag 30
   tasks and 7 of the 18 with a published hack (0.4.0: 14 and 4), so precision
   is 0.23 and recall 0.39 (0.4.0: 0.29 and 0.22). SWE-Bench Pro V2 is
@@ -185,8 +204,8 @@ Rules:
 * An independent read of random Hub hits found `grader-fails-open` and
   `lenient-answer-match` noisy (2 of 8 and 4 of 8 real). Both were tightened
   and a second read of fresh hits gave 4 of 8 and 6 of 8. See the README.
-* On the 90 labeled environments no v0.1.2 finding changed. `likely` stays at
-  precision 0.97 and recall 0.64. `likely` or `review` is 0.89 and 0.79.
+* On the 90 labeled environments no v0.1.2 finding changed, so the `likely`
+  scores stayed the same.
 
 CLI and packaging:
 
