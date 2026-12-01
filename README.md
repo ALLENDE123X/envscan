@@ -240,7 +240,7 @@ Terminal-Bench 2.0:
 ```
 dataset: 89 of 89 tasks grade in the agent's container (harbor-shared-grading, Harbor's default). One change fixes all of them: a separate verifier.
 dataset: 89 of 89 tasks share verify-time-fetch. It comes from the dataset's task template, so fix it once there.
-dataset: 14 of 89 tasks have findings of their own beyond the dataset-wide ones: adaptive-rejection-sampler, ... and 6 more
+dataset: 30 of 89 tasks have findings of their own beyond the dataset-wide ones: adaptive-rejection-sampler, ... and 22 more
 89 tasks: 89 likely, 0 review, 0 clean
 ```
 
@@ -276,7 +276,7 @@ Run `envscan --rules` for the full list. In short:
 | How tests are run and read (v0.2) | `grader-import-surface`, `verdict-parse-semantics`, `existence-or-constant-check`, `equality-on-model-objects` |
 | Grader logic (v0.2) | `grader-fails-open`, `formal-checker-escape-hatch`, `lenient-answer-match` |
 | Reward wiring (v0.3) | `no-held-out-tests`, `reward-trusts-agent-claim`, `aggregation-without-gate`, `grader-mutates-live-env` |
-| Judges and graders (v0.4) | `cot-reaches-reward`, `judge-config-hygiene`, `label-free-reward`, `judge-same-family-or-policy`, `kernel-perf-grader`, and off by default `judge-config-hygiene` and `spec-oracle-gap` |
+| Judges and graders (v0.4) | `cot-reaches-reward`, `label-free-reward`, `judge-same-family-or-policy`, `kernel-perf-grader`, and off by default `judge-config-hygiene` and `spec-oracle-gap` |
 | Harbor task files and images (v0.5) | `docker-privilege-or-socket`, `verifier-applies-reference-patch`, `shell-or-true-fail-open`, `compose-writable-bind-mounts`, `separate-verifier-reads-undeclared-path`, `verifier-runs-submission-privileged`, and off by default `task-toml-unknown-keys`, `agent-runs-as-root`, `root-ops-on-agent-writable-paths` |
 | Answer matching and grader logic (v0.5) | `judge-verdict-substring-match`, `grader-failure-scored-zero`, `set-answer-recall-no-precision`, `numeric-tolerance-too-loose`, `formal-statement-vacuity`, `exact-compare-no-normalization`, `extractor-prompt-format-mismatch`, and off by default `grader-or-chain`, `count-reward-no-dedup`, `tool-call-parser-lenient`, `empty-answer-from-truncation` |
 | Judge prompts and rubrics (v0.5) | `rubric-no-veto-on-critical-criteria`, `judge-grades-code-without-execution`, and off by default `judge-prompt-lacks-reference` |
@@ -350,7 +350,7 @@ v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
   368 envs. Five readers (Claude Opus 5.5 agents that did not write the rules)
   judged 200 of them, a seeded sample with at most 10 per rule and one reader
   per hit: 94 real, 45 real but harmless, 57 not real, 4 unclear. So
-  about half of the new hits were not worth showing. The defaults follow the
+  fewer than half of the new hits were worth showing. The defaults follow the
   readers. Rules they found wrong, harmless or low value too often are off,
   and nine rules were fixed with the one change the reader asked for.
 * After those fixes, on the same judged hits: all 36 that the readers called
@@ -358,7 +358,7 @@ v0.5.0 numbers (112 public rules, 28 off by default, 6 branches off):
   harmless are gone. This is an in-sample check, because the fixes were
   written from those verdicts. No new reader has judged the fixed rules.
 * 26 of the new rule ids never fired on the Hub, so nobody has judged them
-  out of sample. 18 of those are on by default, checked only by their authors
+  out of sample. 19 of those are on by default, checked only by their authors
   on the Harbor task sets and the labeled envs.
 * The clearest new results the readers confirmed: state shared across
   concurrent rollouts so one rollout can take another's score (6 envs), a
@@ -491,7 +491,7 @@ v0.1.2 numbers:
 
 On 11/24 envscan was run, unchanged, on four public Harbor datasets it was
 never tuned on. The results were compared with task labels that papers,
-maintainers and issue reports have published The label files and the scoring script are not
+maintainers and issue reports have published. The label files and the scoring script are not
 in this repo yet.
 
 | dataset | tasks | verdicts | published labels used |
@@ -516,7 +516,7 @@ What this shows:
   hack: precision 0.29 against a base rate of 0.20, recall 0.22. Unlabeled
   tasks are not confirmed clean, so 0.29 is a floor, but it is close to
   chance.
-* Fixes are invisible. None of the 28 tasks repaired in Terminal-Bench 2.1 and
+* Fixes were invisible under 0.4.0. None of the 28 tasks repaired in Terminal-Bench 2.1 and
   none of the 16 repaired in Z.ai's fork changed a single finding. Most of
   those repairs align the instruction with the tests or change resources,
   which a static rule cannot see. The two that removed a leak or a false pass
