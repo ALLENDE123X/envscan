@@ -25,7 +25,7 @@ envscan tasks/                   # a folder of Harbor tasks: one verdict per tas
 ```
 
 Hub fetches use the same public endpoint as `prime env pull` and stream the
-package archive into memory; nothing is written to disk. Public envs need no
+package archive into memory. Nothing is written to disk. Public envs need no
 key. If `PRIME_API_KEY` is set it is sent, as the prime CLI would.
 
 ### Private repos and private envs
@@ -164,7 +164,7 @@ are not results. Level is `error` for `likely` and `warning` for `review`. The
 first evidence entry is the result's location (`file` and start line), the rest
 are `relatedLocations`. A finding without file evidence is placed on
 `pyproject.toml` or `task.toml` when present. Paths are relative to the scanned
-folder; `--sarif-base DIR` makes them relative to `DIR` (the action passes the
+folder. `--sarif-base DIR` makes them relative to `DIR` (the action passes the
 workspace). In dataset mode every path starts with the task folder. The log
 is written even when the exit code is non zero.
 
@@ -198,7 +198,7 @@ In dataset mode a path may be written relative to the task or as
 
 For safety the config is only auto-found in a local folder you point envscan
 at. A `.envscan.toml` shipped inside a `.tar.gz` or a Hub package is ignored,
-so an environment cannot switch off its own findings; pass `--config` to use
+so an environment cannot switch off its own findings. Pass `--config` to use
 one on purpose.
 
 ## Baselines
@@ -558,7 +558,7 @@ through each task's own verifier.
 ## Limits
 
 * Static only. It finds patterns, not proofs. A `likely` flag is a strong
-  lead; it is not a reproduced exploit. Every public claim should be confirmed
+  lead. It is not a reproduced exploit. Every public claim should be confirmed
   by running the env's own reward code on crafted inputs.
 * Recall is limited for semantic bugs: rewards scored at the wrong moment,
   look ahead data, judge prompts that see the wrong field, verifier side
