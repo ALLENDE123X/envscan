@@ -32,15 +32,14 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
 * New rule ids by module, all at `review`: Harbor task files (10), judge
   prompts and rubrics (11), answer matching (6), test quality (7), datasets
   (6), tools and environment state (9), grader logic (4), the agent image (1)
-  and four in `rules.py`. `the internal notes` lists every one
+  and four in `rules.py`. Internal notes, not in this repo, list every one
   with its default, its Hub hits and what the independent readers found.
 * Independent check before anything shipped on. A Hub scan with every new
   rule on gave 558 new hits on 368 environments. Five LLM agents that did not
   write the rules judged 200 of them, at most 10 per rule. 94 were real, 45
   real but harmless, 57 not real and 4 unclear. So fewer than half of the new
   hits were worth showing, and the defaults below follow the readers, not the
-  rule authors (`the internal notes`,
-  `the internal notes` to `check_5.md`).
+  rule authors (internal notes, not in this repo).
 * 28 rule ids are off by default: the two from 0.4.0, 19 that the readers
   found wrong, harmless or low value too often, and 7 with no Hub hit that
   their own authors asked to ship off. `envscan --rules` marks them. Turn one
@@ -83,7 +82,7 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
 * Published labels: on Terminal-Bench 2.0 the task-specific rules now flag 30
   tasks and 7 of the 18 with a published hack (0.4.0: 14 and 4), so precision
   is 0.23 and recall 0.39 (0.4.0: 0.29 and 0.22). SWE-Bench Pro V2 is
-  unchanged at 1 of 8. `results/groundtruth/score_v0.5.txt`.
+  unchanged at 1 of 8 (internal notes, not in this repo).
 * Hub verdicts with the final defaults: 213 likely, 369 review, 1,324 clean
   of 1,906 scanned (0.4.0: 214, 324, 1,368). 45 environments moved from clean
   to review. Most of those come from two rules, state shared across rollouts
@@ -92,7 +91,7 @@ competitor checks, merged into 1,103 items. 98 of them became scanner code.
   With every new rule on, before the fix wave, the same scan gave 213, 437
   and 1,256. No rule raised an error on any environment.
 * 26 of the new rule ids have no Hub hit, so no reader has judged them out
-  of sample. 18 of those are on by default on the strength of their authors'
+  of sample. 19 of those are on by default on the strength of their authors'
   checks on the Harbor task sets alone.
 * `.patch`, `.diff` and `.dfy` files are now read as text. 1,079 tests pass.
 
@@ -105,7 +104,7 @@ rules that are off by default.
   `label-free-reward`, `judge-same-family-or-policy`, `kernel-perf-grader`,
   `spec-oracle-gap`. They come from rows 15, 18 to 21 and 23 of the
   literature review's product table. Parts of three rows were left out because
-  no rollout that gains or loses reward could be named (`the internal notes`).
+  no rollout that gains or loses reward could be named (internal notes, not in this repo).
 * Two rules are off by default. `spec-oracle-gap`, run once, unchanged, on
   Terminal-Bench 2.0, found 0 of the 19 tasks with a published instruction
   and test mismatch label and flagged 2 other tasks, both wrong.
@@ -127,7 +126,7 @@ rules that are off by default.
   `judge-same-family-or-policy` 1 of 1 set up as described,
   `kernel-perf-grader` 0 of 1 (the timed path is never paid),
   `judge-config-hygiene` 0 of 4. `label-free-reward` has never fired
-  (`the internal notes`).
+  (internal notes, not in this repo).
 
 ## 0.3.1
 
