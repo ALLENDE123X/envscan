@@ -220,7 +220,7 @@ CLI and packaging:
 * `--write-baseline FILE` and `--baseline FILE`: match on rule, file and a hash
   of the evidence line text, not the line number.
 * Harbor dataset mode: a folder of two or more task folders is scanned task by
-  task, one verdict per task plus a summary line; JSON is a list; the exit
+  task, one verdict per task plus a summary line. JSON is a list, and the exit
   code is the worst task.
 * `action.yml` composite GitHub Action (inputs `path`, `fail-on`, `sarif`,
   `upload-sarif`, `config`, `baseline`, `category`) and `.pre-commit-hooks.yaml`.
